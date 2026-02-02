@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>San Valentino Anticipato</title>
+  <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#1a0b2e;
+      --card: rgba(255,255,255,.08);
+      --card2: rgba(255,255,255,.12);
+      --txt:#f6f3ff;
+      --muted: rgba(246,243,255,.72);
+      --yes:#35d07f;
+      --no:#ff4d6d;
+      --accent:#a78bfa;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 22px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--txt);
+      background:
+        radial-gradient(1200px 800px at 15% 20%, rgba(167,139,250,.25), transparent 60%),
+        radial-gradient(900px 600px at 80% 15%, rgba(53,208,127,.18), transparent 55%),
+        radial-gradient(900px 600px at 70% 80%, rgba(255,77,109,.18), transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      padding:24px;
+    }
+
+    .wrap{
+      width:min(920px, 100%);
+      display:grid;
+      gap:18px;
+    }
+
+    .card{
+      background: linear-gradient(180deg, var(--card), var(--card2));
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .topbar{
+      padding:18px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(167,139,250,.18);
+      border: 1px solid rgba(167,139,250,.28);
+      color: var(--txt);
+      font-size:14px;
+      letter-spacing:.2px;
+    }
+    .pulse{
+      width:10px;height:10px;border-radius:50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(167,139,250,.6);
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse{
+      0% { box-shadow: 0 0 0 0 rgba(167,139,250,.55); }
+      70% { box-shadow: 0 0 0 14px rgba(167,139,250,0); }
+      100% { box-shadow: 0 0 0 0 rgba(167,139,250,0); }
+    }
+
+    .content{
+      padding:28px 22px 24px;
+      display:grid;
+      gap:14px;
+      text-align:center;
+    }
+
+    h1{
+      margin:0;
+      font-size: clamp(26px, 4vw, 40px);
+      line-height:1.05;
+      letter-spacing:-.6px;
+    }
+
+    .sub{
+      margin:0;
+      color: var(--muted);
+      font-size: clamp(15px, 2vw, 18px);
+      line-height:1.5;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      margin:10px auto 0;
+      padding:10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      color: var(--txt);
+      width: fit-content;
+      font-size: 14px;
+    }
+
+    .actions{
+      margin-top:16px;
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+      position:relative;
+      padding-bottom:10px;
+      min-height:64px;
+    }
+
+    button{
+      border:0;
+      padding:14px 18px;
+      border-radius: 16px;
+      font-weight:700;
+      font-size:16px;
+      cursor:pointer;
+      transition: transform .12s ease, filter .12s ease, box-shadow .12s ease;
+      box-shadow: 0 10px 26px rgba(0,0,0,.25);
+      color:#0b1020;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:active{ transform: translateY(1px) scale(.99); }
+    button:hover{ filter: brightness(1.05); transform: translateY(-1px); }
+
+    .yes{ background: linear-gradient(180deg, #49f3a0, var(--yes)); }
+    .no{
+      background: linear-gradient(180deg, #ff7b92, var(--no));
+      position:relative;
+    }
+
+    .tiny{
+      font-size:12px;
+      color: rgba(246,243,255,.60);
+      margin-top:8px;
+    }
+
+    .screen{
+      display:none;
+      animation: fadeIn .22s ease forwards;
+    }
+    .screen.active{ display:block; }
+    @keyframes fadeIn{
+      from{ opacity:0; transform: translateY(6px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    .details{
+      display:grid;
+      gap:12px;
+      margin-top:10px;
+      text-align:left;
+      max-width:560px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+
+    .row{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      padding:14px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+    }
+
+    .icon{
+      width:38px;
+      height:38px;
+      border-radius: 14px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: rgba(167,139,250,.20);
+      border: 1px solid rgba(167,139,250,.25);
+      flex: 0 0 auto;
+      font-size:18px;
+    }
+
+    .row h3{
+      margin:0;
+      font-size:15px;
+      line-height:1.2;
+    }
+    .row p{
+      margin:4px 0 0;
+      color: var(--muted);
+      font-size:14px;
+      line-height:1.45;
+    }
+
+    .footer{
+      padding:16px 20px;
+      border-top: 1px solid rgba(255,255,255,.10);
+      color: rgba(246,243,255,.55);
+      font-size:12px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .linklike{
+      color: rgba(246,243,255,.85);
+      text-decoration: underline;
+      cursor:pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="topbar">
+        <div class="badge"><span class="pulse"></span> Operazione: Anticonformisti</div>
+        <div class="badge">❤️ 7–8 Febbraio</div>
+      </div>
+
+      <!-- SCREEN 1 -->
+      <div class="content screen active" id="screen-ask">
+        <h1>Vuoi essere il mio<br>San Valentino anticipato? 😉</h1>
+        <p class="sub">
+          Weekend <b>7–8 febbraio</b>, perché noi siamo anticonformisti.
+          <br>Ti va di sparire dal mondo… e stare in relax tutto il giorno?
+        </p>
+
+        <div class="pill">👀 Promessa: poca gente, molto relax, zero sbatti</div>
+
+        <div class="actions" id="actions">
+          <button class="yes" id="btnYes">Sì 😘</button>
+          <button class="no" id="btnNo">No 🙅‍♀️</button>
+        </div>
+
+        <div class="tiny">PS: puoi cliccare “No”… ma non so se lui è d’accordo 😏</div>
+      </div>
+
+      <!-- SCREEN 2 -->
+      <div class="content screen" id="screen-yes">
+        <h1>Perfetto. È un sì. 😍</h1>
+        <p class="sub">
+          Preparati: non sai ancora la meta… ma sai già che starai benissimo.
+        </p>
+
+        <div class="details">
+          <div class="row">
+            <div class="icon">🕒</div>
+            <div>
+              <h3>Appuntamento</h3>
+              <p><b>Ore <span id="hourOut">10:30</span></b> davanti alla <b>stazione</b>.</p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="icon">🗺️</div>
+            <div>
+              <h3>Meta</h3>
+              <p><b>Ancora sconosciuta</b> (ma spoiler: ci sarà acqua calda e relax).</p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="icon">🩱</div>
+            <div>
+              <h3>Importantissimo</h3>
+              <p>Porta il <b>costume</b>. Il resto lo gestisco io. 😌</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="yes" id="btnConfetti">Ok, ci sto ✨</button>
+          <button class="no" id="btnBack">Ricomincia</button>
+        </div>
+      </div>
+
+      <!-- SCREEN 3 -->
+      <div class="content screen" id="screen-no">
+        <h1>Oh no 😭</h1>
+        <p class="sub">
+          Ok… allora riprovo con più charme:
+          <br><b>piscina + relax + noi</b>. Vuoi riconsiderare? 😉
+        </p>
+
+        <div class="actions">
+          <button class="yes" id="btnReconsider">Va bene, sì 😘</button>
+          <button class="no" id="btnNo2">No (ma sei testarda) 🙃</button>
+        </div>
+
+        <div class="tiny">Suggerimento: “Sì” è sempre la scelta più calda. Letteralmente.</div>
+      </div>
+
+      <div class="footer">
+        <span>Fatto con ❤️ e un po’ di furbizia.</span>
+        <span class="linklike" id="editTime">Cambia l’ora</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const screenAsk = document.getElementById('screen-ask');
+    const screenYes = document.getElementById('screen-yes');
+    const screenNo  = document.getElementById('screen-no');
+
+    const btnYes = document.getElementById('btnYes');
+    const btnNo  = document.getElementById('btnNo');
+
+    const btnBack = document.getElementById('btnBack');
+    const btnReconsider = document.getElementById('btnReconsider');
+    const btnNo2 = document.getElementById('btnNo2');
+
+    const hourOut = document.getElementById('hourOut');
+    const editTime = document.getElementById('editTime');
+
+    // Imposta qui l'ora di default:
+    let meetHour = "10:30";
+    hourOut.textContent = meetHour;
+
+    function show(screen){
+      [screenAsk, screenYes, screenNo].forEach(s => s.classList.remove('active'));
+      screen.classList.add('active');
+    }
+
+    btnYes.addEventListener('click', () => show(screenYes));
+    btnBack.addEventListener('click', () => show(screenAsk));
+    btnReconsider.addEventListener('click', () => show(screenYes));
+    btnNo2.addEventListener('click', () => show(screenAsk));
+
+    // Effetto "No" che scappa un po' (carino ma non impossibile da cliccare)
+    function moveNoButton(button){
+      const maxX = 160, maxY = 40;
+      const x = (Math.random() * 2 - 1) * maxX;
+      const y = (Math.random() * 2 - 1) * maxY;
+      button.style.transform = `translate(${x}px, ${y}px) rotate(${(Math.random()*10-5)}deg)`;
+    }
+
+    btnNo.addEventListener('mouseenter', () => moveNoButton(btnNo));
+    btnNo.addEventListener('touchstart', () => moveNoButton(btnNo), {passive:true});
+    btnNo.addEventListener('click', () => show(screenNo));
+
+    // Mini "confetti" super leggero (senza librerie)
+    document.getElementById('btnConfetti').addEventListener('click', () => {
+      confettiBurst();
+    });
+
+    function confettiBurst(){
+      const count = 90;
+      for(let i=0;i<count;i++){
+        const el = document.createElement('div');
+        el.style.position = 'fixed';
+        el.style.left = (50 + (Math.random()*20-10)) + 'vw';
+        el.style.top = '35vh';
+        el.style.width = '8px';
+        el.style.height = '12px';
+        el.style.borderRadius = '3px';
+        el.style.background = `hsl(${Math.random()*360}, 90%, 65%)`;
+        el.style.opacity = '0.95';
+        el.style.zIndex = '9999';
+        el.style.transform = `translate(-50%,-50%) rotate(${Math.random()*360}deg)`;
+        document.body.appendChild(el);
+
+        const dx = (Math.random()*2-1) * 220;
+        const dy = (Math.random()*-1) * 260 - 80;
+        const spin = (Math.random()*2-1) * 540;
+
+        el.animate([
+          { transform: el.style.transform, offset: 0 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${spin}deg)`, opacity: 1, offset: .7 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + 520px)) rotate(${spin*1.3}deg)`, opacity: 0, offset: 1 }
+        ], {
+          duration: 1200 + Math.random()*500,
+          easing: 'cubic-bezier(.2,.8,.2,1)'
+        });
+
+        setTimeout(()=> el.remove(), 1700);
+      }
+    }
+
+    // Cambia ora con prompt
+    editTime.addEventListener('click', () => {
+      const val = prompt("A che ora vi vedete davanti alla stazione? (es: 10:30)", meetHour);
+      if(val && val.trim()){
+        meetHour = val.trim();
+        hourOut.textContent = meetHour;
+      }
+    });
+  </script>
+</body>
+</html>
